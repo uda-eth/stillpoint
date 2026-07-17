@@ -1,5 +1,7 @@
 # still·point
 
+[![CI](https://github.com/uda-eth/stillpoint/actions/workflows/ci.yml/badge.svg)](https://github.com/uda-eth/stillpoint/actions/workflows/ci.yml)
+
 **A box-breathing focus coach. Four sides, four counts, one quiet mind.**
 
 The box is the interface: a vermilion dot traces the square's perimeter,
