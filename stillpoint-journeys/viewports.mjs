@@ -4,12 +4,9 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createRequire } from 'node:module';
+import { playwright, launchOpts } from './browser.mjs';
 
-const require = createRequire(import.meta.url);
-const { chromium } = require('/Users/tonyudotong/node_modules/playwright');
-const CHROME =
-  '/Users/tonyudotong/Library/Caches/ms-playwright/chromium_headless_shell-1200/chrome-headless-shell-mac-arm64/chrome-headless-shell';
+const { chromium } = playwright();
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const appDir = path.dirname(root);
@@ -36,7 +33,7 @@ const SIZES = [
 const shotsDir = path.join(root, 'shots', 'viewports');
 fs.mkdirSync(shotsDir, { recursive: true });
 
-const browser = await chromium.launch({ executablePath: CHROME });
+const browser = await chromium.launch(launchOpts());
 let failed = 0;
 for (const [name, width, height] of SIZES) {
   const scheme = name === 'large-phone' ? 'dark' : 'light'; // one dark sample in the sweep

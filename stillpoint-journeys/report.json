@@ -66,7 +66,7 @@
       "journey": "happy-path",
       "step": "tracer dot moved along the box",
       "ok": true,
-      "note": "cy 180 → 20"
+      "note": "cy 179.0440000001192 → 20"
     },
     {
       "journey": "happy-path",

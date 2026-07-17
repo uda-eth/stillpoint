@@ -17,7 +17,7 @@
 - ✅ phase starts at breathe in
 - ✅ clock starts near 1:00 — 1:00
 - ✅ advances to hold after the 4s inhale — 4.1s in
-- ✅ tracer dot moved along the box — cy 180 → 20
+- ✅ tracer dot moved along the box — cy 179.0440000001192 → 20
 - ✅ advances to breathe out after the 7s hold — 11.1s in
 - ✅ done view appears
 - ✅ early end past 30s still counts — 0:31 — an honest start counts.
