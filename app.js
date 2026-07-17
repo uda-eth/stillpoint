@@ -147,15 +147,27 @@ if (typeof document !== 'undefined') {
   let durationSec = 180;
   let raf = null;
   let startedAt = null;
+  let startedDay = null;
   let sessionTimer = null;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Live MediaQueryList (not a load-time snapshot) so an OS-level toggle
+  // mid-session takes effect.
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Resolve storage once behind try/catch: with "block all cookies", the
+  // bare localStorage identifier itself throws SecurityError.
+  const store = (() => {
+    try {
+      return window.localStorage;
+    } catch {
+      return null; // no persistence — the sit still works
+    }
+  })();
 
   function show(view) {
     for (const v of [els.setup, els.live, els.done]) v.hidden = v !== view;
   }
 
   function renderStreak() {
-    const sessions = loadSessions(localStorage);
+    const sessions = loadSessions(store);
     const n = streak(sessions.map((s) => s.day), new Date());
     const minutes = Math.round(sessions.reduce((a, s) => a + s.seconds, 0) / 60);
     els.streakLine.textContent =
@@ -191,7 +203,10 @@ if (typeof document !== 'undefined') {
     const fullness = fullnessAt(index, progress);
     const { x, y } = dotAt(index, progress);
 
-    els.phaseWord.textContent = PHASE_WORDS[index];
+    // Only mutate the aria-live region on real phase changes — a write per
+    // frame replaces the text node ~60×/s and spams screen readers.
+    const word = PHASE_WORDS[index];
+    if (els.phaseWord.textContent !== word) els.phaseWord.textContent = word;
     els.clock.textContent = fmtClock(durationSec - t);
 
     // SVG unit-square → viewBox coords (inset 20, size 160, y flipped).
@@ -200,8 +215,10 @@ if (typeof document !== 'undefined') {
     els.dot.setAttribute('cx', px);
     els.dot.setAttribute('cy', py);
 
-    if (!reducedMotion) {
+    if (!reducedMotion.matches) {
       els.box.style.transform = `scale(${0.94 + fullness * 0.12})`;
+    } else {
+      els.box.style.transform = '';
     }
     els.box.dataset.phase = index;
 
@@ -215,6 +232,9 @@ if (typeof document !== 'undefined') {
     // the markup's placeholder clock flash for a frame.
     els.phaseWord.textContent = PHASE_WORDS[0];
     els.clock.textContent = fmtClock(durationSec);
+    // Credit a midnight-straddling sit to the night it began, not the
+    // morning the timer fired — else the streak silently breaks.
+    startedDay = dayKey(new Date());
     startedAt = performance.now();
     raf = requestAnimationFrame(frame);
     sessionTimer = setTimeout(() => finish(true), durationSec * 1000);
@@ -229,7 +249,7 @@ if (typeof document !== 'undefined') {
     stopEngine();
     const seconds = Math.min(durationSec, Math.round((performance.now() - startedAt) / 1000));
     if (seconds >= 30) {
-      saveSession(localStorage, { day: dayKey(new Date()), seconds, pattern: patternKey });
+      saveSession(store, { day: startedDay, seconds, pattern: patternKey });
     }
     els.summary.textContent = completed
       ? `${fmtClock(seconds)} of ${PATTERNS[patternKey].name.toLowerCase()} breathing. Well sat.`
@@ -244,6 +264,13 @@ if (typeof document !== 'undefined') {
   els.begin.addEventListener('click', begin);
   els.end.addEventListener('click', () => finish(false));
   els.again.addEventListener('click', () => show(els.setup));
+
+  // Enter activates buttons on keydown, and begin()/finish() move focus to
+  // the next button synchronously — swallow key auto-repeat so holding
+  // Enter can't click through Begin → end early → Sit again in one press.
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.repeat) e.preventDefault();
+  });
 
   selectChip(els.patterns, patternKey);
   selectChip(els.durations, durationSec);
