@@ -1,0 +1,17 @@
+{
+  "name": "stillpoint",
+  "short_name": "stillpoint",
+  "description": "A box-breathing focus coach. Four sides, four counts, one quiet mind.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#f7f5f0",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

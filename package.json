@@ -1,0 +1,13 @@
+{
+  "name": "stillpoint",
+  "version": "0.1.0",
+  "description": "A box-breathing focus coach. Four sides, four counts, one quiet mind.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": { "node": ">=18.17" },
+  "keywords": ["breathing", "focus", "pwa", "mindfulness", "offline"],
+  "author": "Tony Udotong",
+  "license": "MIT"
+}

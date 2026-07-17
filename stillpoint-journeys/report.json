@@ -1,0 +1,126 @@
+{
+  "passed": 20,
+  "failed": 0,
+  "results": [
+    {
+      "journey": "first-run",
+      "step": "setup view visible",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "journey": "first-run",
+      "step": "Box pattern pre-selected",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "journey": "first-run",
+      "step": "3 minutes pre-selected",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "journey": "first-run",
+      "step": "empty state invites the first sit",
+      "ok": true,
+      "note": "Your first sit is the whole practice."
+    },
+    {
+      "journey": "happy-path",
+      "step": "4-7-8 selects",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "journey": "happy-path",
+      "step": "1 minute selects",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "journey": "happy-path",
+      "step": "live view appears",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "journey": "happy-path",
+      "step": "phase starts at breathe in",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "journey": "happy-path",
+      "step": "clock starts near 1:00",
+      "ok": true,
+      "note": "1:00"
+    },
+    {
+      "journey": "happy-path",
+      "step": "advances to hold after the 4s inhale",
+      "ok": true,
+      "note": "4.1s in"
+    },
+    {
+      "journey": "happy-path",
+      "step": "tracer dot moved along the box",
+      "ok": true,
+      "note": "cy 180 → 20"
+    },
+    {
+      "journey": "happy-path",
+      "step": "advances to breathe out after the 7s hold",
+      "ok": true,
+      "note": "11.1s in"
+    },
+    {
+      "journey": "happy-path",
+      "step": "done view appears",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "journey": "happy-path",
+      "step": "early end past 30s still counts",
+      "ok": true,
+      "note": "0:31 — an honest start counts."
+    },
+    {
+      "journey": "happy-path",
+      "step": "streak shows the recorded sit",
+      "ok": true,
+      "note": "1 day streak · 1 sit · 1 quiet minute"
+    },
+    {
+      "journey": "completion",
+      "step": "session runs to completion on its own",
+      "ok": true,
+      "note": "1:00 of box breathing. Well sat."
+    },
+    {
+      "journey": "completion",
+      "step": "completed sit recorded",
+      "ok": true,
+      "note": "1 day streak · 1 sit · 1 quiet minute"
+    },
+    {
+      "journey": "persistence",
+      "step": "sit survives a reload",
+      "ok": true,
+      "note": "1 day streak · 1 sit · 1 quiet minute"
+    },
+    {
+      "journey": "short-sit-not-recorded",
+      "step": "sub-30s end gets the gentle line",
+      "ok": true,
+      "note": "Even one breath is not nothing."
+    },
+    {
+      "journey": "short-sit-not-recorded",
+      "step": "no session recorded — streaks not inflatable",
+      "ok": true,
+      "note": "Your first sit is the whole practice."
+    }
+  ]
+}
